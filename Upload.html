@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RealityCheck AI - Upload</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            background:url("deepfake_bg.jpg") no-repeat center center/cover;
+            position:relative;
+        }
+
+        /* Dark overlay for readability */
+        body::before{
+            content:"";
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.65);
+            z-index:0;
+        }
+
+        .container{
+            background:#14142b;
+            padding:40px;
+            border-radius:12px;
+            text-align:center;
+            box-shadow:0 0 25px rgba(138,43,226,0.6);
+            position:relative;
+            z-index:1;
+        }
+
+        button{
+            padding:10px;
+            margin-top:15px;
+            width:100%;
+            background:linear-gradient(to right,#8a2be2,#00bfff);
+            border:none;
+            color:white;
+            border-radius:5px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Upload Video</h2>
+    <input type="file" id="video">
+
+    <button onclick="analyze()">Analyze</button>
+</div>
+
+<script>
+function analyze(){
+    let fileInput = document.getElementById("video");
+    if(fileInput.files.length === 0){
+        alert("Please select a file");
+        return;
+    }
+
+    let fileName = fileInput.files[0].name;
+    let confidence = Math.floor(Math.random()*100);
+
+    let status;
+    if(confidence > 70) status = "Authentic";
+    else if(confidence > 40) status = "Suspicious";
+    else status = "Deepfake";
+
+    localStorage.setItem("fileName", fileName);
+    localStorage.setItem("date", new Date().toLocaleString());
+    localStorage.setItem("confidence", confidence);
+    localStorage.setItem("status", status);
+
+    window.location.href="dashboard.html";
+}
+</script>
+
+</body>
+</html>

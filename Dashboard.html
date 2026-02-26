@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RealityCheck AI - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body{
+            margin:0;
+            font-family:Arial;
+            background:#0f0f1a;
+            color:white;
+        }
+
+        .header{
+            background:#14142b;
+            padding:15px 30px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            box-shadow:0 0 15px rgba(138,43,226,0.5);
+        }
+
+        .header h2{
+            background:linear-gradient(to right,#8a2be2,#00bfff);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .logout-btn{
+            padding:8px 15px;
+            background:linear-gradient(to right,#8a2be2,#00bfff);
+            border:none;
+            border-radius:5px;
+            color:white;
+            cursor:pointer;
+        }
+
+        .container{
+            padding:25px;
+        }
+
+        /* Stats Section */
+        .stats{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:20px;
+            margin-bottom:30px;
+        }
+
+        .card{
+            background:#1a1a2e;
+            padding:20px;
+            border-radius:12px;
+            text-align:center;
+            box-shadow:0 0 15px rgba(138,43,226,0.4);
+        }
+
+        .card p{
+            font-size:22px;
+            font-weight:bold;
+        }
+
+        /* Latest Result */
+        .result-box{
+            background:#1a1a2e;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 0 20px rgba(138,43,226,0.5);
+            max-width:450px;
+            margin:auto;
+            text-align:center;
+        }
+
+        button{
+            margin-top:12px;
+            padding:10px;
+            width:100%;
+            background:linear-gradient(to right,#8a2be2,#00bfff);
+            border:none;
+            border-radius:6px;
+            color:white;
+            font-size:15px;
+            cursor:pointer;
+        }
+
+        .green{color:#00ff88;}
+        .yellow{color:#ffc107;}
+        .red{color:#ff4d6d;}
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>RealityCheck AI Dashboard</h2>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+    <!-- Statistics -->
+    <div class="stats">
+        <div class="card">
+            <h3>Total Videos</h3>
+            <p id="totalVideos">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Authentic</h3>
+            <p class="green" id="authenticCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Suspicious</h3>
+            <p class="yellow" id="suspiciousCount">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Deepfake</h3>
+            <p class="red" id="deepfakeCount">0</p>
+        </div>
+    </div>
+
+    <!-- Latest Analysis -->
+    <div class="result-box">
+        <h3>Latest Analysis</h3>
+
+        <p><b>File:</b> <span id="file">-</span></p>
+        <p><b>Date:</b> <span id="date">-</span></p>
+        <p><b>Confidence:</b> <span id="score">-</span>%</p>
+        <p><b>Status:</b> <span id="status">-</span></p>
+
+        <button onclick="viewReport()">View Detailed Report</button>
+        <button onclick="window.location.href='upload.html'">Analyze New Video</button>
+    </div>
+
+</div>
+
+<script>
+// Load latest result
+let file = localStorage.getItem("fileName");
+let date = localStorage.getItem("date");
+let score = localStorage.getItem("confidence");
+let status = localStorage.getItem("status");
+
+if(file){
+    document.getElementById("file").innerText = file;
+    document.getElementById("date").innerText = date;
+    document.getElementById("score").innerText = score;
+
+    let statusElement = document.getElementById("status");
+    statusElement.innerText = status;
+
+    if(status === "Authentic") statusElement.className="green";
+    else if(status === "Suspicious") statusElement.className="yellow";
+    else statusElement.className="red";
+
+    // Update counts
+    let total = parseInt(localStorage.getItem("total")) || 0;
+    let authentic = parseInt(localStorage.getItem("authentic")) || 0;
+    let suspicious = parseInt(localStorage.getItem("suspicious")) || 0;
+    let deepfake = parseInt(localStorage.getItem("deepfake")) || 0;
+
+    total++;
+
+    if(status === "Authentic") authentic++;
+    else if(status === "Suspicious") suspicious++;
+    else deepfake++;
+
+    localStorage.setItem("total", total);
+    localStorage.setItem("authentic", authentic);
+    localStorage.setItem("suspicious", suspicious);
+    localStorage.setItem("deepfake", deepfake);
+}
+
+// Display stats
+document.getElementById("totalVideos").innerText = localStorage.getItem("total") || 0;
+document.getElementById("authenticCount").innerText = localStorage.getItem("authentic") || 0;
+document.getElementById("suspiciousCount").innerText = localStorage.getItem("suspicious") || 0;
+document.getElementById("deepfakeCount").innerText = localStorage.getItem("deepfake") || 0;
+
+function viewReport(){
+    window.location.href = "report.html";
+}
+
+function logout(){
+    alert("Logged out successfully!");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

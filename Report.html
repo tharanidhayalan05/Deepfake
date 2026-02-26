@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>RealityCheck AI - Report</title>
+
+<style>
+body{
+    font-family: Arial;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+
+    /* Background Image */
+    background-image: url("deepfake.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Dark overlay */
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.65);
+    z-index:-1;
+}
+
+.box{
+    background:#1a1a2e;
+    padding:30px;
+    border-radius:10px;
+    width:400px;
+    box-shadow:0 0 20px rgba(138,43,226,0.6);
+}
+
+button{
+    margin-top:15px;
+    padding:10px;
+    width:100%;
+    background:linear-gradient(to right,#8a2be2,#00bfff);
+    border:none;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.green{color:#00ff88;}
+.yellow{color:#ffc107;}
+.red{color:#ff4d6d;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Analysis Report</h2>
+
+<p><b>File Name:</b> <span id="file"></span></p>
+<p><b>Date & Time:</b> <span id="date"></span></p>
+<p><b>Confidence Score:</b> <span id="score"></span>%</p>
+<p><b>Status:</b> <span id="status"></span></p>
+
+<button onclick="downloadReport()">Download Report</button>
+<button onclick="window.location.href='dashboard.html'">Back to Dashboard</button>
+</div>
+
+<script>
+let file = localStorage.getItem("fileName");
+let date = localStorage.getItem("date");
+let score = localStorage.getItem("confidence");
+let status = localStorage.getItem("status");
+
+document.getElementById("file").innerText = file || "N/A";
+document.getElementById("date").innerText = date || "N/A";
+document.getElementById("score").innerText = score || "0";
+
+let statusElement = document.getElementById("status");
+statusElement.innerText = status || "Unknown";
+
+if(status === "Authentic") statusElement.className="green";
+else if(status === "Suspicious") statusElement.className="yellow";
+else statusElement.className="red";
+
+function downloadReport(){
+let text = `RealityCheck AI Report
+File: ${file}
+Date: ${date}
+Confidence: ${score}%
+Status: ${status}`;
+
+let blob = new Blob([text], {type:"text/plain"});
+let a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "RealityCheck_Report.txt";
+a.click();
+}
+</script>
+
+</body>
+</html>
